@@ -1,0 +1,52 @@
+:root {
+  color-scheme: dark;
+  --bg-1: #030611;
+  --bg-2: #081427;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(50, 140, 255, 0.22), transparent 30%),
+    radial-gradient(circle at 78% 18%, rgba(255, 98, 164, 0.16), transparent 28%),
+    radial-gradient(circle at 50% 120%, rgba(62, 255, 187, 0.12), transparent 35%),
+    linear-gradient(180deg, var(--bg-2), var(--bg-1));
+  font-family: "Segoe UI", "Trebuchet MS", "Verdana", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background: linear-gradient(transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+  background-size: 100% 4px;
+  mix-blend-mode: screen;
+  animation: scan 10s linear infinite;
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
